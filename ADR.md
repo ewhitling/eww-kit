@@ -95,7 +95,7 @@ This repo is public. Records must not contain personal details, employer names, 
 ## ADR 9: Lab is parked, Studio needs no new code
 
 - Date: 2026-11-12
-- Status: Accepted. The Lab design session ran on 2026-11-13: see ADR 19.
+- Status: The Lab part is superseded by ADR 23 on 2026-11-23. The Studio part stands. The Lab design session ran on 2026-11-13: see ADR 19.
 
 **Context.** The Lab is the flagship capability but depends on the foundations. Past Lab work produced much one-off code and few reusable capabilities.
 
@@ -210,7 +210,7 @@ This repo is public. Records must not contain personal details, employer names, 
 ## ADR 19: The Lab is a contract proved by hand before any eww code
 
 - Date: 2026-11-13
-- Status: Accepted. Refines ADR 9. Settles the question ADR 17 left open.
+- Status: Superseded by ADR 23 on 2026-11-23. Refined ADR 9. Settled the question ADR 17 left open.
 
 **Context.** Earlier lab work stalled. The cause was not missing analysis skills. A model settled interpretations that the owner never observed or chose, and too much was generated with no overall view. Earlier versions of this toolkit also built tooling before use.
 
@@ -254,3 +254,14 @@ Build order: the contract and card template are written by hand in one project r
 **Decision.** `eww chat [TOPIC]` starts an interactive agent session on one topic. A topic is a note title in `collections/definition` or `collections/lesson`, and the agent gets both notes when both exist. Notes written by hand are included. An exact title opens at once. Otherwise titles that contain the words are used: one match opens, and several show a picker. With no topic, or no match, the picker shows every topic. The picker is `fzf` where installed and a numbered list otherwise. The agent gets the note text and a teaching instruction in its system prompt. The instruction restates the `eww-teach` approach, because skills are turned off in the session. After the first real session the owner set one rule: the owner asks the questions, and the agent gives a practice question or an understanding check only on request. The `eww-teach` and `teach` skills were changed to the same rule. The agent has the web search and web fetch tools, allowed without a prompt, and no file or shell tools. The chat is not saved. The owner chose to add the verb now, as in ADR 20, and chose the name `chat` over a flag on `eww course`, which would not fit definitions.
 
 **Consequences.** The name is permanent under ADR 2 before real use. The agent cannot change the vault. The owner's questions and the topic can reach a search service, and a fetched page is untrusted text in a session that holds the note. With no file or shell tools, that text can do little. The teaching instruction is a copy of the skill's approach and can drift from it. Keeping something from a chat is a manual copy. An interactive session cannot be covered by the automated tests, which use a stand-in agent.
+
+## ADR 23: The Lab leaves eww
+
+- Date: 2026-11-23
+- Status: Accepted. Supersedes ADR 19 and the Lab part of ADR 9.
+
+**Context.** ADR 19 required one discovery to be settled by hand before any Lab code. Ten days later no discovery was settled. The idea had also changed. It gained a written contract that an agent applies, and a frozen set of candidate evidence for the owner to judge. Neither fits the card contract in ADR 19.
+
+**Decision.** The Lab is no longer an eww capability. It continues as a separate project named assay, with its own repo and its own decision records. No Lab skill and no `eww lab` command will be built here. The gate and the hard stops from the lab contract move to that project. The first project repo keeps its data and its cards.
+
+**Consequences.** The build order in ADR 19 no longer applies, so code may now be written before a discovery is settled. The risk that ADR 19 named remains: tooling built before use. The new project carries its own test for done. The rule in ADR 19 that a lab project is marked by a `LAB.md` file ends. The `lab/` output folder used by the visual skills is unrelated and stays.

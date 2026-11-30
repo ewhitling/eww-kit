@@ -28,13 +28,13 @@ Tested with `make test` (146 checks in a temporary home folder, with herdr repla
 4. **`eww daily`.** Built and tested, with a dry run on the real vault. It adds three passages from `collections/` to the day-note that Obsidian's Daily notes setting names, uses no LLM, and keeps no state outside the vault. The first real write was on 2026-11-13. It is run by hand, with no schedule, by choice. Since 2026-11-16 it reads only the folders named in the vault note `_meta/eww/daily/folders.md`, or a default list when that note is missing (ADR 21). Remaining: one day of use.
 5. **`eww define`.** Built and tested, with a dry run against the real agent. One headless call with no tools writes a definition note: a mechanism line, a plain definition, one Mermaid diagram, and two notes on practice. The reply is checked before it is written. `eww daily` may resurface these definitions. The first real note was written on 2026-11-13, and its diagram renders in Obsidian. Remaining: one day of use.
 6. **`eww weekly`.** Built and tested, with a dry run on 11 live sources. The program fetches the sources listed in the vault note `_meta/eww/weekly/sources.md`. Two headless calls with no tools: one picks up to five concepts and cites items by number, one explains each from the fetched articles (what it is, the problem it solves, why it is being discussed, its mechanism). The note goes to `inbox/`. The first real note was written on 2026-11-13. It is run by hand, with no schedule, by choice. Remaining: a day of use, and a second week to test what counts as new.
-7. **Lab.** Designed on 2026-11-13 (ADR 19). The contract and card template are written by hand in one project repo, with its data checked. Remaining: run one discovery through the full loop, then read the friction log.
+7. **Lab.** Moved out of eww on 2026-11-23 (ADR 23). It continues as a separate project. Nothing remains here.
 8. **`eww course`.** Built and tested on 2026-11-16, with a dry run against the real agent (ADR 20). One headless call with no tools writes a lesson note to `collections/lesson/`: eight headed parts, one Mermaid diagram, and a question with its answer. It extends the definition note for the term when one exists. The reply is checked for shape, not for facts, and the note says no sources were checked. Remaining: the first real note, a check that it renders in Obsidian, and one day of use.
 9. **`eww chat`.** Built and tested on 2026-11-16 (ADR 22). `eww chat TOPIC` starts an agent session on a note from `collections/lesson` or `collections/definition`, with a teaching instruction and the web search and web fetch tools only. With no topic, or no match, it shows a picker of every topic. The list and one opening turn were checked against the real vault and agent. Remaining: the first full interactive session, the `fzf` picker in real use, and one day of use.
 
 ## Next
 
-10. **Lab skill and `eww lab` command.** Starts after the first discovery is settled. See ADR 19.
+10. **Lab skill and `eww lab` command.** Dropped on 2026-11-23. See ADR 23.
 
 ## To verify before relying on it
 
