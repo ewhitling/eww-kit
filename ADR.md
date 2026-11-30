@@ -247,7 +247,7 @@ Build order: the contract and card template are written by hand in one project r
 ## ADR 22: eww chat opens a tutoring session on a lesson or definition
 
 - Date: 2026-11-16
-- Status: Accepted. Extends ADR 7. A second exception to ADR 2.
+- Status: Accepted. Extends ADR 7. A second exception to ADR 2. ADR 24 supersedes the tool limits.
 
 **Context.** `eww define` and `eww course` write notes, and reading a note is one-way. The owner wanted to talk through a note with an agent, started from the launcher, and to see the available notes when no topic is given.
 
@@ -265,3 +265,14 @@ Build order: the contract and card template are written by hand in one project r
 **Decision.** The Lab is no longer an eww capability. It continues as a separate project named assay, with its own repo and its own decision records. No Lab skill and no `eww lab` command will be built here. The gate and the hard stops from the lab contract move to that project. The first project repo keeps its data and its cards.
 
 **Consequences.** The build order in ADR 19 no longer applies, so code may now be written before a discovery is settled. The risk that ADR 19 named remains: tooling built before use. The new project carries its own test for done. The rule in ADR 19 that a lab project is marked by a `LAB.md` file ends. The `lab/` output folder used by the visual skills is unrelated and stays.
+
+## ADR 24: eww chat can write and use MCP servers, with a prompt
+
+- Date: 2026-11-23
+- Status: Accepted. Supersedes the tool limits in ADR 22.
+
+**Context.** ADR 22 gave the session web tools only. The owner needs some conversations written to the vault or connected to an MCP server. Removing the limits also removes the reason a hostile web page could do little. A default permission mode of `auto` can approve an action without asking.
+
+**Decision.** The session has the normal file tools, skills, and MCP servers, and the vault is an added folder. The command sets the `manual` permission mode, whatever the default is. Web fetch is allowed without a prompt, by the owner's choice. Web search is not. Bash is blocked, because saving a note and using an MCP server do not need it. Workflow is blocked too, because agents it starts may write files without a prompt, and a tutoring chat does not need it. The instruction says to save only when asked, to read `AGENTS.md` first, to never replace a whole note, and to treat fetched text as information. `EWW_CHAT_COMMAND` replaces the whole command, including these limits.
+
+**Consequences.** A file write or a web search shows a prompt, and the owner must read it for it to help. A "don't ask again" answer or an allow rule in settings removes that check. A web fetch has no prompt, so a misled agent could place note text in a URL without being seen. The instruction forbids that, but nothing enforces it. Blocking Bash does not block an MCP server that can run code or write files. Nothing is saved automatically.
