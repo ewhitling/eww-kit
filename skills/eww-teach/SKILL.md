@@ -1,6 +1,6 @@
 ---
 name: eww-teach
-description: Teach a concept for genuine understanding. Use only when the user explicitly asks to learn, be taught, or requests a deeper explanation. Connect foundations to a motivated discovery path. The learner asks the questions: no understanding checks or quizzes unless requested.
+description: "Teach a concept for genuine understanding. Use only when the user explicitly asks to learn, be taught, or requests a deeper explanation. Connect foundations to a motivated discovery path. The learner asks the questions: no understanding checks or quizzes unless requested."
 ---
 
 # Teach
