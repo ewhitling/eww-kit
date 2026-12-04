@@ -1,27 +1,27 @@
 {
   "night": {
-    "prompt": "#8AB5D6",
-    "text": "#D4D4D8",
-    "muted": "#ABABB2",
-    "faint": "#929298",
+    "prompt": "#BE8EE8",
+    "text": "#F1F1F2",
+    "muted": "#B0B0B4",
+    "faint": "#A1A1A7",
     "ok": "#4FC1B0",
-    "warn": "#F2894F",
+    "warn": "#E8B873",
     "fail": "#F2768F",
-    "accent": "#8AB5D6",
-    "highlight": "#F2894F",
-    "rule": "#777780"
+    "accent": "#BE8EE8",
+    "highlight": "#BE8EE8",
+    "rule": "#84848B"
   },
   "paper": {
-    "prompt": "#1F5DAA",
-    "text": "#14203A",
-    "muted": "#4D576C",
-    "faint": "#646B7C",
+    "prompt": "#AC452C",
+    "text": "#202726",
+    "muted": "#515E5B",
+    "faint": "#59655F",
     "ok": "#0D7064",
-    "warn": "#A84012",
+    "warn": "#804A0C",
     "fail": "#A8274A",
-    "accent": "#1F5DAA",
-    "highlight": "#A84012",
-    "rule": "#8C826F"
+    "accent": "#AC452C",
+    "highlight": "#AC452C",
+    "rule": "#777F78"
   },
   "glyphs": {
     "prompt": "›",

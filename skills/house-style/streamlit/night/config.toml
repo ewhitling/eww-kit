@@ -2,8 +2,8 @@
 # Copy to .streamlit/config.toml
 [theme]
 base = "dark"
-primaryColor = "#8AB5D6"
-backgroundColor = "#161619"
-secondaryBackgroundColor = "#19191D"
-textColor = "#D4D4D8"
+primaryColor = "#BE8EE8"
+backgroundColor = "#19191C"
+secondaryBackgroundColor = "#202023"
+textColor = "#F1F1F2"
 font = "sans serif"

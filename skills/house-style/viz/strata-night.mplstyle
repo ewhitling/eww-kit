@@ -1,16 +1,16 @@
 # Strata night theme for matplotlib. Generated from tokens/tokens.json by tools/themes/build.py. Do not edit.
 # Register fonts first: strata_viz.use("night").
-figure.facecolor: 161619
-figure.edgecolor: 161619
+figure.facecolor: 19191C
+figure.edgecolor: 19191C
 figure.dpi: 144
-savefig.facecolor: 161619
-savefig.edgecolor: 161619
+savefig.facecolor: 19191C
+savefig.edgecolor: 19191C
 savefig.bbox: tight
-axes.facecolor: 161619
-axes.edgecolor: 777780
+axes.facecolor: 19191C
+axes.edgecolor: 84848B
 axes.linewidth: 1
-axes.labelcolor: ABABB2
-axes.titlecolor: D4D4D8
+axes.labelcolor: B0B0B4
+axes.titlecolor: F1F1F2
 axes.titlesize: 15
 axes.titleweight: 600
 axes.titlelocation: left
@@ -22,18 +22,18 @@ axes.spines.left: False
 axes.grid: True
 axes.grid.axis: y
 axes.axisbelow: True
-axes.prop_cycle: cycler('color', ['4F86D6', 'DB6C33', '22A08F', '9A78D0', 'EDC97B', 'D45C7E'])
-grid.color: 35353C
+axes.prop_cycle: cycler('color', ['4F86D6', 'F1F1F2', '22A08F', '9A78D0', 'EDC97B', 'D45C7E'])
+grid.color: 3C3C40
 grid.linewidth: 1
 lines.linewidth: 2
 lines.solid_capstyle: round
 lines.markersize: 6
-patch.edgecolor: 161619
+patch.edgecolor: 19191C
 patch.linewidth: 2
-xtick.color: 777780
-ytick.color: 777780
-xtick.labelcolor: 929298
-ytick.labelcolor: 929298
+xtick.color: 84848B
+ytick.color: 84848B
+xtick.labelcolor: A1A1A7
+ytick.labelcolor: A1A1A7
 xtick.labelsize: 9
 ytick.labelsize: 9
 ytick.left: False
@@ -42,7 +42,7 @@ font.family: sans-serif
 font.sans-serif: Avenir Next, Figtree, DejaVu Sans
 font.monospace: DM Mono, DejaVu Sans Mono
 font.size: 11
-text.color: D4D4D8
+text.color: F1F1F2
 legend.frameon: False
 legend.fontsize: 9
-legend.labelcolor: ABABB2
+legend.labelcolor: B0B0B4

@@ -1,10 +1,10 @@
 # Strata paper for Ghostty. Generated from tokens/tokens.json by tools/themes/build.py. Do not edit.
 # Copy to ~/.config/ghostty/themes/strata-paper
-background = #F4EEE3
-foreground = #14203A
-cursor-color = #1F5DAA
-selection-background = #DCE7F5
-selection-foreground = #14203A
+background = #F4F1E9
+foreground = #202726
+cursor-color = #AC452C
+selection-background = #F3E4DD
+selection-foreground = #202726
 palette = 0=#14203A
 palette = 1=#A8274A
 palette = 2=#0D7064

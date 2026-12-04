@@ -126,7 +126,7 @@ it wins their `!important` tie by source order.
    Keep declared after the base node rule (source-order tie-break). */
 .mermaid-house .node.focal rect,
 .mermaid-house .focal rect {
-  stroke: var(--sun) !important;
+  stroke: var(--series-2) !important;
   stroke-width: 1.5px !important;
 }
 
@@ -220,3 +220,5 @@ node.
 4. **Coverage is flowchart + sequence.** Other diagram types (state,
    gantt, ER) use different class sets. Check the rendered SVG classes
    and extend the block before trusting them.
+
+Use the point or handoff under inspection for an isolated `sun` accent.

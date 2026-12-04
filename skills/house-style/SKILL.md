@@ -1,17 +1,17 @@
 ---
 name: house-style
-description: The house visual style, Strata. Use before creating styled HTML, infographics, diagrams, charts, slides, visual reports, or app prototypes unless another style is requested. Also covers Strata exports for Python charts, terminals, Streamlit, and SwiftUI.
+description: Clean house style in Paper and Graphite. Use before creating styled HTML, infographics, diagrams, charts, slides, visual reports, or app prototypes unless another style is requested. Also covers Strata exports for Python charts, terminals, Streamlit, and SwiftUI.
 ---
 
-# House Style: Strata
+# Clean house style
 
-Strata is the house style. `tokens/tokens.json` defines its colors, typography, spacing, and semantic roles.
+Use Clean as the default visual language. `tokens/tokens.json` defines its colors, typography, spacing, and semantic roles.
 Use those tokens rather than a palette copied from the website or an earlier artifact.
 
 ## Choose the surface
 
 - **Lab / Operate:** local analysis, decks, and tools. Optimize for scanning. Save working artifacts in `lab/`. No decorative illustration.
-- **Publication / Read:** public notes and explainers. Use natural scrolling and calm prose. A ridgeline motif may appear once.
+- **Publication / Read:** public notes and explainers. Use natural scrolling and calm prose. Give the main figure the largest uninterrupted space.
 - **Publication / Experience:** interactive public work. Let the artifact lead; keep controls quiet.
 
 Local artifacts are not publishable by default. Build for a public site only when requested.
@@ -31,8 +31,8 @@ They do not infer a focal category from the largest value. Direct labels expose 
 ## Visual rules
 
 - **Layers, not shadows:** `ground`, `surface`, then `raised`. Shadows belong only to floating controls.
-- **One editorial emphasis:** orange `sun` identifies one emphasis per page or slide. A data series may use `series-2` across all marks.
-- **Action blue:** `action` is for interaction, not decorative labels or data marks.
+- **Follow a selection.** Use `series-2` along the selected trace or route. Use `sun` for the precise point under inspection. In a thirty-run chart, keep 29 traces in `series-context` and label the selected run at its departure.
+- **Show actions.** Use `action` for the link or control, alongside a visible underline, focus ring or label.
 - **Semantic status:** use `ok`, `warn`, or `fail` with a visible word or shape. Color alone is insufficient.
 - **Type:** Avenir Next, then Figtree and system sans for prose. DM Mono for code, labels, captions, and measures.
 - **Headings:** weight 500 to 600. Use available width without forced line breaks or character-count limits.
@@ -45,10 +45,9 @@ They do not infer a focal category from the largest value. Direct labels expose 
 
 ## Themes and tokens
 
-`night` is the reference theme, using the approved Hood-inspired backgrounds:
-ground #161619, surface #19191D, and raised #222226. Softer neutral text and muted
-blue actions replace the earlier Charcoal palette; this is not a third theme. `paper` supports light surfaces, documents, and print-oriented artifacts.
-Both themes must remain readable.
+Paper uses warm paper, graphite type, muted teal-gray context and a rust selection. Graphite uses a neutral charcoal canvas, gray context, a soft-white selected trace and a small Orchid point and label. Give daily tools compact controls and a chart that supports inspection. Give shared work one dominant figure and a title stating the finding. Keep one Clean treatment across both uses. Use Ink when the user explicitly calls for illustration or storyboards.
+
+Read [the run comparison](assets/run-comparison.html) for the approved color hierarchy. Its CSS uses the same role names as the token exports. Its two theme buttons compare identical data. Use the same mapping for diagrams and data graphics in other rendering tools.
 
 - `data-theme="night"` and `data-theme="dark"` select night.
 - `data-theme="paper"` and `data-theme="light"` select paper.

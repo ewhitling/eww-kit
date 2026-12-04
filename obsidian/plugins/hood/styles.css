@@ -9,48 +9,48 @@
  * Paper uses ground for the editor and surface for the sidebar. */
 /* palette:start */
 body.theme-dark {
-  --hood-page: #19191D;
-  --hood-sidebar: #161619;
-  --hood-panel: #222226;
-  --hood-text: #D4D4D8;
-  --hood-muted: #ABABB2;
-  --hood-faint: #929298;
-  --hood-blue: #8AB5D6;
-  --hood-selection: #293139;
-  --hood-tab-active: #292E35;
-  --hood-hover: #292E35;
-  --hood-code: #292E35;
-  --hood-line: #35353C;
-  --hood-line-strong: #777780;
-  --hood-on-action: #07080D;
+  --hood-page: #202023;
+  --hood-sidebar: #19191C;
+  --hood-panel: #29292D;
+  --hood-text: #F1F1F2;
+  --hood-muted: #B0B0B4;
+  --hood-faint: #A1A1A7;
+  --hood-blue: #BE8EE8;
+  --hood-selection: #302836;
+  --hood-tab-active: #303034;
+  --hood-hover: #303034;
+  --hood-code: #303034;
+  --hood-line: #3C3C40;
+  --hood-line-strong: #84848B;
+  --hood-on-action: #19191C;
   --hood-ok: #4FC1B0;
-  --hood-warn: #F2894F;
+  --hood-warn: #E8B873;
   --hood-fail: #F2768F;
   --hood-ok-soft: #0F2A27;
-  --hood-warn-soft: #2A1810;
+  --hood-warn-soft: #302836;
   --hood-fail-soft: #2B1119;
 }
 
 body.theme-light {
-  --hood-page: #F4EEE3;
-  --hood-sidebar: #FAF6EE;
-  --hood-panel: #FFFDF8;
-  --hood-text: #14203A;
-  --hood-muted: #4D576C;
-  --hood-faint: #646B7C;
-  --hood-blue: #1F5DAA;
-  --hood-selection: #DCE7F5;
-  --hood-tab-active: #EDE5D6;
-  --hood-hover: #EDE5D6;
-  --hood-code: #EDE5D6;
-  --hood-line: #DDD3C2;
-  --hood-line-strong: #8C826F;
+  --hood-page: #F4F1E9;
+  --hood-sidebar: #F8F6EF;
+  --hood-panel: #FCFAF5;
+  --hood-text: #202726;
+  --hood-muted: #515E5B;
+  --hood-faint: #59655F;
+  --hood-blue: #AC452C;
+  --hood-selection: #F3E4DD;
+  --hood-tab-active: #E7E7DF;
+  --hood-hover: #E7E7DF;
+  --hood-code: #E7E7DF;
+  --hood-line: #C8CEC5;
+  --hood-line-strong: #777F78;
   --hood-on-action: #FFFFFF;
   --hood-ok: #0D7064;
-  --hood-warn: #A84012;
+  --hood-warn: #804A0C;
   --hood-fail: #A8274A;
   --hood-ok-soft: #D5EDE8;
-  --hood-warn-soft: #FAE6D8;
+  --hood-warn-soft: #F3E4DD;
   --hood-fail-soft: #F6DCE2;
 }
 /* palette:end */
@@ -134,6 +134,26 @@ body .workspace {
   --nav-item-radius: 6px;
 }
 
+/* Focused editor only. Keep both writing tones above 4.5:1 on the page. */
+body.theme-dark {
+  --hood-writing-context: #89898D;
+  --hood-writing-active: #F5F5F6;
+  --hood-library-edge: #101012;
+  --hood-toolbar-edge: #18181B;
+}
+body.theme-light {
+  --hood-writing-context: #626F6C;
+  --hood-writing-active: #0C1312;
+}
+
+/* Separate desktop workspace regions without outlining individual tabs. */
+body:not(.is-mobile) .workspace-tabs.mod-top > .workspace-tab-header-container {
+  border-bottom: 1px solid var(--hood-toolbar-edge, var(--hood-line));
+}
+body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
+  border-right: 1px solid var(--hood-library-edge, var(--hood-line));
+}
+
 body .workspace-drawer {
   --nav-indentation-guide-width: 0;
   --nav-item-color: var(--hood-muted);
@@ -169,6 +189,13 @@ body.is-mobile .nav-folder-title {
 .markdown-source-view.mod-cm6 .cm-line,
 .markdown-preview-view p {
   word-spacing: 0.02em;
+}
+/* Color inherited prose, not syntax spans, links, or the line background. */
+.markdown-source-view.mod-cm6 .cm-editor.cm-focused .cm-line {
+  color: var(--hood-writing-context, var(--hood-muted));
+}
+.markdown-source-view.mod-cm6 .cm-editor.cm-focused .cm-line:is(.cm-active, .cm-activeLine) {
+  color: var(--hood-writing-active, var(--hood-text));
 }
 .cm-active {
   background-color: transparent !important;

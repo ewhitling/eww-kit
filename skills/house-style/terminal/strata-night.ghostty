@@ -1,10 +1,10 @@
 # Strata night for Ghostty. Generated from tokens/tokens.json by tools/themes/build.py. Do not edit.
 # Copy to ~/.config/ghostty/themes/strata-night
-background = #161619
-foreground = #D4D4D8
-cursor-color = #8AB5D6
-selection-background = #293139
-selection-foreground = #D4D4D8
+background = #19191C
+foreground = #F1F1F2
+cursor-color = #BE8EE8
+selection-background = #302836
+selection-foreground = #F1F1F2
 palette = 0=#141826
 palette = 1=#F2768F
 palette = 2=#4FC1B0

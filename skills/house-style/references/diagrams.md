@@ -8,7 +8,7 @@ Use the tokens in `../tokens/tokens.json`; appearance does not establish evidenc
 - Use `ground` or `surface` behind diagrams.
 - Use `ink` for labels and `ink-muted` for secondary context.
 - Use `line-strong` for meaningful connectors and axes.
-- Use `sun` for one editorial focal path or element, not interaction.
+- Trace the selected route with `series-2`. Mark the handoff under inspection with `sun` and a direct label. Keep supporting paths quieter.
 - Use `action` for controls and links.
 - Use `series-2` for a focal data series and `series-context` for other data.
 - Use Avenir Next with the shared sans fallback for prose and node labels.
