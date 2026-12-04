@@ -7,6 +7,22 @@ const { ViewPlugin } = require('@codemirror/view');
 const ENABLED_CLASS = 'hood-custom-cursor';
 const ACTIVE_CLASS = 'hood-cursor-active';
 
+const PRESETS = ['theme', 'ia-writer-blue', 'purple'];
+const HEX = /^#[0-9a-f]{6}$/i;
+
+function validAccent(value) {
+  return PRESETS.includes(value) || (typeof value === 'string' && HEX.test(value));
+}
+
+// Choose readable text on custom accent buttons using relative luminance.
+function foreground(hex) {
+  const [r, g, b] = hex.slice(1).match(/../g).map(pair => {
+    const value = parseInt(pair, 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? '#000000' : '#ffffff';
+}
+
 class HoodCaret {
   constructor(view, plugin) {
     this.view = view;
@@ -93,6 +109,20 @@ class HoodSettingsTab extends PluginSettingTab {
 
   display() {
     this.containerEl.empty();
+    const accent = this.plugin.settings.accent;
+    const custom = HEX.test(accent);
+    new Setting(this.containerEl)
+      .setName('Accent color')
+      .setDesc('Applies to the cursor, links, controls, and selection tint. Theme default uses purple in Graphite and rust in Paper.')
+      .addDropdown(menu => menu.addOptions({ theme: 'Theme default', 'ia-writer-blue': 'iA Writer blue', purple: 'Purple', custom: 'Custom' })
+        .setValue(custom ? 'custom' : accent)
+        .onChange(async value => {
+          await this.plugin.setAccent(value === 'custom' ? '#be8ee8' : value);
+          this.display();
+        }));
+    if (custom) new Setting(this.containerEl).setName('Custom accent')
+      .addColorPicker(picker => picker.setValue(accent).onChange(value => this.plugin.setAccent(value)));
+
     new Setting(this.containerEl)
       .setName('Custom cursor')
       .setDesc('Use a thick, non-blinking cursor. Turn off to use the native cursor without changing Hood appearance.')
@@ -113,8 +143,14 @@ module.exports = class HoodPlugin extends Plugin {
     this.active = true;
     const saved = await this.loadData();
     if (!this.active) return;
-    this.settings = { customCursor: typeof saved?.customCursor === 'boolean' ? saved.customCursor : true };
+    this.settings = {
+      customCursor: typeof saved?.customCursor === 'boolean' ? saved.customCursor : true,
+      accent: validAccent(saved?.accent) ? saved.accent : 'theme',
+    };
     this.trackDocument(document);
+    this.app.workspace.iterateAllLeaves(leaf => this.trackDocument(leaf.view.containerEl.ownerDocument));
+    this.registerEvent(this.app.workspace.on('window-open', (_, win) => this.trackDocument(win.document)));
+    this.registerEvent(this.app.workspace.on('window-close', (_, win) => this.documents.delete(win.document)));
     const plugin = this;
     const extension = ViewPlugin.fromClass(class extends HoodCaret {
       constructor(view) { super(view, plugin); }
@@ -124,8 +160,28 @@ module.exports = class HoodPlugin extends Plugin {
   }
 
   trackDocument(ownerDocument) {
+    if (!this.documents.has(ownerDocument)) this.applyAccent(ownerDocument);
     this.documents.add(ownerDocument);
     ownerDocument.body.classList.toggle(ENABLED_CLASS, this.active && this.settings.customCursor);
+  }
+
+  applyAccent({ body }) {
+    const value = this.settings.accent;
+    body.dataset.hoodAccent = HEX.test(value) ? 'custom' : value;
+    if (HEX.test(value)) {
+      body.style.setProperty('--hood-custom-accent', value);
+      body.style.setProperty('--hood-custom-on-accent', foreground(value));
+    } else {
+      body.style.removeProperty('--hood-custom-accent');
+      body.style.removeProperty('--hood-custom-on-accent');
+    }
+  }
+
+  async setAccent(value) {
+    if (!validAccent(value)) return;
+    this.settings.accent = value;
+    for (const doc of this.documents) this.applyAccent(doc);
+    await this.saveData(this.settings);
   }
 
   setCustomCursor(enabled) {
@@ -140,7 +196,12 @@ module.exports = class HoodPlugin extends Plugin {
   onunload() {
     this.active = false;
     for (const caret of this.carets || []) caret.destroy();
-    for (const ownerDocument of this.documents || []) ownerDocument.body.classList.remove(ENABLED_CLASS);
+    for (const { body } of this.documents || []) {
+      body.classList.remove(ENABLED_CLASS);
+      delete body.dataset.hoodAccent;
+      body.style.removeProperty('--hood-custom-accent');
+      body.style.removeProperty('--hood-custom-on-accent');
+    }
     this.documents?.clear();
   }
 };

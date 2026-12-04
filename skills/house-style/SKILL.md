@@ -71,7 +71,7 @@ Read [the run comparison](assets/run-comparison.html) for the approved color hie
 | Terminal themes | `terminal/strata-night.ghostty`, `terminal/strata-paper.ghostty` |
 | Publication motifs | `assets/svg/` |
 
-Hood is Strata's Obsidian adapter over pinned Atom. Its self-contained CSS maps
+Hood applies Strata to the Obsidian writing workspace independently of the selected theme. Its self-contained CSS maps
 these tokens into Obsidian roles. Night uses surface for the editor and ground for
 the sidebar; Paper keeps its existing mapping. Hood owns editor behavior, 1.7 line height,
 mobile geometry, and the optional cursor. Hood lives in the eww repo at `obsidian/plugins/hood/`.

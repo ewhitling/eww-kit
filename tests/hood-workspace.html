@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Hood workspace regression</title>
+<!-- Supply Obsidian's bundled app.css as ?base=file:///path/to/app.css. -->
+<script>
+const base = document.createElement('link');
+base.rel = 'stylesheet';
+base.href = new URLSearchParams(location.search).get('base');
+document.head.append(base);
+</script>
+<link id="atom" rel="stylesheet" href="../obsidian/themes/Atom/theme.css">
+<link rel="stylesheet" href="../obsidian/plugins/hood/styles.css">
+<body class="theme-dark">
+<div class="workspace"><div class="view-header"><span class="view-header-title">Note</span></div>
+<div class="workspace-tabs mod-top"><div class="workspace-tab-header-container">Tab</div></div>
+<div class="nav-file"><div class="nav-file-title is-active">File</div></div>
+<div class="markdown-source-view mod-cm6"><div class="cm-editor cm-focused"><div class="cm-content"><div class="cm-line cm-activeLine">Text</div></div><div class="hood-cursor-bar"></div></div></div>
+<div class="markdown-rendered"><a class="internal-link">Link</a></div></div><div class="modal">Settings</div>
+<output>NOT RUN</output>
+<script>
+const module = {exports: {}};
+const require = name => name === 'obsidian' ? {Plugin: class {}, PluginSettingTab: class {}} : {ViewPlugin: {fromClass: c => c}};
+</script>
+<script src="../obsidian/plugins/hood/main.js"></script>
+<script>
+window.onload = async () => {
+  const out = document.querySelector('output');
+  const css = (selector, property) => getComputedStyle(document.querySelector(selector)).getPropertyValue(property);
+  function assert(ok, message) { if (!ok) throw Error(message); }
+  let saved = {customCursor: false};
+  async function load() {
+    const plugin = new module.exports();
+    plugin.loadData = async () => saved;
+    plugin.saveData = async data => { saved = {...data}; };
+    plugin.app = {workspace: {iterateAllLeaves() {}, on() {}}};
+    plugin.registerEvent = plugin.registerEditorExtension = plugin.addSettingTab = () => {};
+    await plugin.onload();
+    return plugin;
+  }
+  try {
+    assert(base.sheet, 'base stylesheet missing');
+    let plugin = await load();
+    for (const mode of ['dark', 'light']) {
+      document.body.className = `theme-${mode}`;
+      for (const [accent, dark, light] of [['theme','#be8ee8','#ac452c'], ['purple','#be8ee8','#79469c'], ['ia-writer-blue','#00c3ff','#006d92'], ['#112233','#112233','#112233']]) {
+        await plugin.setAccent(accent);
+        plugin.onunload(); plugin = await load();
+        assert(!plugin.settings.customCursor && plugin.settings.accent === accent, 'settings not restored');
+        const channels = (mode === 'dark' ? dark : light).slice(1).match(/../g).map(hex => parseInt(hex,16));
+        const expected = `rgb(${channels.join(', ')})`;
+        let previous;
+        for (const enabled of [false, true]) {
+          document.querySelector('#atom').disabled = !enabled;
+          for (const [selector, prop] of [['.cm-content','caret-color'], ['.hood-cursor-bar','background-color'], ['.internal-link','color']]) {
+            assert(css(selector, prop) === expected, `${mode}/${accent}/${selector}: ${css(selector,prop)}`);
+          }
+          assert(!css('.modal','--eww-caret'), 'workspace role leaked into modal');
+          const snapshot = [['.workspace','background-color'], ['.cm-line','color'], ['.view-header','border-bottom-width'], ['.view-header-title','text-decoration-line'], ['.nav-file-title','font-weight'], ['.workspace-tab-header-container','border-bottom-color'], ['.workspace','--text-selection']].map(([s,p]) => css(s,p)).join('|');
+          assert(!previous || snapshot === previous, `${mode}/${accent}: ${snapshot} != ${previous}`);
+          previous = snapshot;
+        }
+      }
+    }
+    plugin.onunload();
+    assert(!document.body.dataset.hoodAccent, 'accent still applied after unload');
+    out.textContent = 'PASS';
+  } catch (err) { out.textContent = String(err); }
+};
+</script>

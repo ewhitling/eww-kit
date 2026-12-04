@@ -1,9 +1,9 @@
 {
   "id": "hood",
   "name": "Hood",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "minAppVersion": "1.0.0",
-  "description": "Atom-based appearance, writing and mobile styling, with an optional custom cursor.",
+  "description": "Writing workspace appearance, accent colors, and mobile styling, with an optional custom cursor.",
   "author": "ewhitling",
   "isDesktopOnly": false
 }

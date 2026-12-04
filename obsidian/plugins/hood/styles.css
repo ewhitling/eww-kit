@@ -1,4 +1,4 @@
-/* Hood: the Obsidian adapter for Strata, over pinned Atom.
+/* Hood: the Obsidian adapter for Strata's writing workspace.
  * The palette between the palette:start and palette:end markers is generated
  * from the house-style tokens by tools/themes/build.py. Do not edit it by hand.
  * Everything else in this file is written by hand.
@@ -55,8 +55,34 @@ body.theme-light {
 }
 /* palette:end */
 
-body.theme-dark,
-body.theme-light {
+/* The installed iA Writer AccentColor is Display P3 (0, .75, 1).
+ * Use its clipped sRGB equivalent, with a darker Paper variant for text. */
+body.theme-dark[data-hood-accent="ia-writer-blue"] { --hood-blue: #00C3FF; }
+body.theme-light[data-hood-accent="ia-writer-blue"] { --hood-blue: #006D92; }
+body.theme-light[data-hood-accent="purple"] { --hood-blue: #79469C; }
+body[data-hood-accent="custom"] {
+  --hood-blue: var(--hood-custom-accent);
+  --hood-on-action: var(--hood-custom-on-accent);
+}
+body[data-hood-accent]:not([data-hood-accent="theme"]) {
+  --hood-selection: color-mix(in srgb, var(--hood-blue) 18%, var(--hood-page));
+}
+
+/* Set Obsidian roles on workspace roots, not on settings or modal roots. */
+body:is(.theme-dark, .theme-light) :is(.workspace, .workspace-drawer) {
+  color: var(--hood-text);
+  background-color: var(--hood-page);
+  font-family: var(--font-interface);
+  --font-text-theme: var(--font-text);
+  --font-interface-theme: var(--font-interface);
+  --divider-color-hover: var(--hood-line-strong);
+  --checkbox-color: var(--hood-blue);
+  --checkbox-color-hover: var(--hood-blue);
+  --link-decoration: underline;
+  --link-external-decoration: underline;
+  --tag-padding-x: 4px;
+  --tag-padding-y: 2px;
+  --tag-radius: 4px;
   --background-primary: var(--hood-page);
   --background-primary-alt: var(--hood-panel);
   --background-secondary: var(--hood-sidebar);
@@ -70,6 +96,9 @@ body.theme-light {
   --panel-border-color: var(--hood-line);
   --interactive-normal: var(--hood-panel);
   --interactive-hover: var(--hood-hover);
+  --color-accent: var(--hood-blue);
+  --color-accent-1: var(--hood-blue);
+  --color-accent-2: var(--hood-blue);
   --interactive-accent: var(--hood-blue);
   --interactive-accent-hover: var(--hood-blue);
   --text-on-accent: var(--hood-on-action);
@@ -164,8 +193,22 @@ body .workspace-drawer {
   --nav-item-radius: 6px;
 }
 
-body .view-header {
-  border-bottom-color: transparent;
+body .workspace .view-header {
+  background-color: var(--hood-page);
+  border: 0;
+}
+body .workspace .view-header-title { text-decoration: none; }
+body .workspace .workspace-tab-header-inner::before,
+body .workspace .workspace-tab-header-inner::after { content: none !important; }
+body .workspace :is(.nav-file, .nav-folder) { padding: 1px 2px; }
+body .workspace .search-result:not(.is-collapsed) .search-result-file-title { color: var(--hood-blue); }
+body .workspace .cm-sizer > .inline-title { margin-bottom: 1em; }
+body .workspace .markdown-rendered blockquote { padding: 0 1em; }
+body .workspace .markdown-preview-section > div :is(h1,h2,h3,h4,h5,h6) { margin-top: 1.5em; }
+body .workspace .markdown-rendered :is(code, pre) {
+  background-color: var(--hood-code);
+  box-shadow: none;
+  border-radius: 4px;
 }
 
 body.is-mobile .nav-file-title,
@@ -225,8 +268,8 @@ body.is-tablet .workspace-drawer.is-pinned.mod-right {
  * cursor overrides. Native fallback remains visible unless a live overlay
  * has valid geometry for that specific editor.
  */
-body { --eww-caret: var(--hood-blue); }
-.cm-editor .cm-content {
+body .workspace { --eww-caret: var(--hood-blue); }
+.workspace .cm-editor .cm-content {
   caret-color: var(--eww-caret) !important;
 }
 body.hood-custom-cursor .cm-editor .cm-content.hood-cursor-active {
