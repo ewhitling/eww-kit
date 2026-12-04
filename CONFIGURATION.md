@@ -2,19 +2,33 @@
 
 Where `eww` reads its settings. Decisions behind this layout are in `ADR.md` (ADR 5, 11, 14, and 21).
 
-There are three places. The repo holds everything that is shared and public. A notes vault holds private content, under `_meta/eww/`. Each machine holds a small folder at `~/.config/eww/`.
+There are three places. The repo holds everything that is shared and public. A notes vault holds private content under `configs/` and `_meta/eww/`. Each machine holds a small folder at `~/.config/eww/`.
+
+## In every listed vault: `configs/stable/instructions/`
+
+Put personal additions to the shared agent instructions here as Markdown files. `eww install` links these files and rebuilds instructions for Claude and Pi. It ignores `configs/in-progress/`. For matching filenames, the first listed vault wins. Within one vault, stable wins over `_meta/eww/`.
+
+## In every listed vault: `configs/stable/skills/`
+
+Use `<skill-name>.md` for private additions to a skill. On install, `eww` appends that file to a fresh copy of the current skill. Vault order, legacy fallback, and draft exclusion work as for instructions.
 
 ## In a notes vault: `_meta/eww/`
 
 | Path | What it holds | Read by | From which vaults |
 |---|---|---|---|
-| `*.md` | Instruction suffixes. Each file is added after `instructions/base.md` when agent instructions are built. | `eww install` | Every listed vault |
-| `skills/<skill>.md` | Text appended to the skill with that name. | `eww install` | Every listed vault |
+| `*.md` | Legacy instruction suffixes. Each file is added after `instructions/base.md` when agent instructions are built. | `eww install` | Every listed vault |
+| `skills/<skill>.md` | Legacy addition for the skill with that name. | `eww install` | Every listed vault |
 | `home/` | Private home files. A file at `home/<path>` is linked to `~/<path>`. A private file wins over the same path in the repo's `home/`. | `eww install` | The primary vault only |
-| `weekly/sources.md` | The source list, one source per line. | `eww weekly` | The primary vault |
-| `daily/folders.md` | The folders of `collections/` that may be resurfaced, one `- name` line for each. Optional. | `eww daily` | The primary vault |
 
-`eww install` links suffix and home files. It does not copy them, so an edit in the vault applies at once. Run `eww install` again after you add or remove a file.
+`eww install` links suffix and home files. Linked files reflect edits immediately. Generated instructions and skills refresh on install. Run `eww install` again after you add or remove a file.
+
+## In the primary vault: `configs/stable/`
+
+Under `home/`, mirror the native path under `~`. For example, `home/.config/starship.toml` supplies `~/.config/starship.toml`. For each path, install prefers stable, then legacy `_meta/eww/home/`, then repo `home/`. Drafts never activate automatically. Keep credentials out of synced files.
+
+Edit `daily/folders.md` and `weekly/sources.md` here. Both commands read their files directly. Neither reads drafts in `configs/in-progress/`. No install is needed.
+
+`weekly/sources.md` lists one source per line as `- [Name](https://example.com/feed.xml)`.
 
 ### `daily/folders.md`
 

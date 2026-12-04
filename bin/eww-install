@@ -23,9 +23,13 @@ Install everything from this repo into the home folder. Safe to run again.
   5. Install the leak-check commit hook, where ~/.config/eww/denylist.txt exists
 
 ~/.config/eww/vault may list notes vaults, one path per line. The first line
-is the primary vault. Private content comes from a vault's _meta/eww/ folder:
-  - files under home/ in the primary vault are linked into ~ and win over
-    this repo's files. Other vaults never supply home files.
+is the primary vault. Within each vault:
+  - instruction suffixes come from configs/stable/instructions/*.md, with
+    _meta/eww/*.md as a fallback by filename. Earlier vaults win ties.
+  - skill additions come from configs/stable/skills/*.md, with
+    _meta/eww/skills/*.md as a fallback by filename
+  - files under configs/stable/home/ in the primary vault are linked into ~.
+    For each path, stable wins over _meta/eww/home/, then repo home/. Other vaults never supply home files.
   - suffix files in every listed vault are linked into ~/.config/eww/suffixes/
   - every listed vault gets Obsidian starting settings, where a file is
     missing, and the Hood plugin
@@ -98,11 +102,11 @@ link() {
 }
 
 # Link every file under one folder to the same path under the home folder.
-# A file is skipped when the folder named by the third argument has the same path.
+# Remaining arguments are higher-priority trees with files already linked.
 link_tree() {
   tree=$1
   label=$2
-  skip_if_in=${3:-}
+  shift 2
   [ -d "$tree" ] || return 0
   count=0
   # The file list is written to a temporary file so the loop runs in this shell.
@@ -110,9 +114,11 @@ link_tree() {
   (cd "$tree" && find . -type f ! -name .gitkeep ! -name .DS_Store) >"$list"
   while IFS= read -r relative; do
     relative=${relative#./}
-    if [ -n "$skip_if_in" ] && [ -f "$skip_if_in/$relative" ]; then
-      continue
-    fi
+    for higher_tree do
+      if [ -n "$higher_tree" ] && [ -f "$higher_tree/$relative" ]; then
+        continue 2
+      fi
+    done
     link "$tree/$relative" "$EWW_HOME/$relative"
     count=$((count + 1))
   done <"$list"
@@ -145,14 +151,17 @@ for_each_vault() {
 }
 
 # Step 1: shared files from home/ in this repo, and private files from the
-# vault's _meta/eww/home/ folder. A private file wins over a shared one.
+# primary vault. Selection is per file: stable, legacy, then repo defaults.
 link_home_files() {
-  private_home=''
-  if [ -n "$VAULT" ] && [ -d "$VAULT/_meta/eww/home" ]; then
-    private_home=$VAULT/_meta/eww/home
-    link_tree "$private_home" "private home files from the primary vault"
+  if [ -z "$VAULT" ]; then
+    link_tree "$REPO/home" "home files"
+    return
   fi
-  link_tree "$REPO/home" "home files" "$private_home"
+  stable_home=$VAULT/configs/stable/home
+  legacy_home=$VAULT/_meta/eww/home
+  link_tree "$stable_home" "stable home files"
+  link_tree "$legacy_home" "legacy home files" "$stable_home"
+  link_tree "$REPO/home" "home files" "$stable_home" "$legacy_home"
 }
 
 # zsh loads the shared settings through one line in ~/.zshrc. The file itself
@@ -185,14 +194,19 @@ link_programs() {
   ok "programs linked into ~/.local/bin: $count"
 }
 
-# Link every suffix file in one vault's _meta/eww/ folder into the suffix folder.
+# Discover stable instruction suffixes, legacy instructions, and skill suffixes.
 # When two vaults hold a suffix with the same name, the vault listed first wins.
 link_suffixes_from() {
-  [ -d "$1/_meta/eww" ] || return 0
-  for suffix in "$1"/_meta/eww/*.md "$1"/_meta/eww/skills/*.md; do
+  for suffix in "$1"/configs/stable/instructions/*.md "$1"/configs/stable/skills/*.md "$1"/_meta/eww/*.md "$1"/_meta/eww/skills/*.md; do
     [ -f "$suffix" ] || continue
     case $suffix in
-      */_meta/eww/skills/*) target=$CONFIG/suffixes/skills/${suffix##*/} ;;
+      "$1"/configs/stable/skills/*) target=$CONFIG/suffixes/skills/${suffix##*/} ;;
+      "$1"/_meta/eww/skills/*)
+        [ ! -f "$1/configs/stable/skills/${suffix##*/}" ] || continue
+        target=$CONFIG/suffixes/skills/${suffix##*/} ;;
+      "$1"/_meta/eww/*)
+        [ ! -f "$1/configs/stable/instructions/${suffix##*/}" ] || continue
+        target=$CONFIG/suffixes/${suffix##*/} ;;
       *) target=$CONFIG/suffixes/${suffix##*/} ;;
     esac
     case $linked_suffixes in

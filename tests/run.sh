@@ -116,13 +116,28 @@ check "rebuild makes no backup" test "$backups_before" -eq "$(find "$EWW_HOME/.l
 
 # A vault path file links the vault's suffix files, for instructions and for skills.
 mkdir -p "$WORK/vault/_meta/eww/skills"
+mkdir -p "$WORK/vault/configs/stable/instructions" "$WORK/vault/configs/in-progress/instructions"
+printf 'Stable instruction\n' >"$WORK/vault/configs/stable/instructions/personal.md"
+printf 'Superseded instruction\n' >"$WORK/vault/_meta/eww/personal.md"
+printf 'Draft instruction\n' >"$WORK/vault/configs/in-progress/instructions/draft.md"
 printf '## From the vault\n' >"$WORK/vault/_meta/eww/40-vault.md"
 printf 'Vault skill suffix\n' >"$WORK/vault/_meta/eww/skills/their-skill.md"
 printf '%s\n' "$WORK/vault" >"$EWW_HOME/.config/eww/vault"
 "$COPY/bin/eww-install" >/dev/null 2>&1
+check "stable suffix wins over legacy" is_link_to "$EWW_HOME/.config/eww/suffixes/personal.md" "$WORK/vault/configs/stable/instructions/personal.md"
+check "stable suffix reaches Claude" grep -q 'Stable instruction' "$EWW_HOME/.claude/CLAUDE.md"
+check "stable suffix reaches Pi" cmp -s "$EWW_HOME/.claude/CLAUDE.md" "$EWW_HOME/.pi/agent/AGENTS.md"
+check "draft and superseded text are excluded" sh -c "! grep -Eq 'Draft instruction|Superseded instruction' '$EWW_HOME/.claude/CLAUDE.md'"
 check "vault suffix is linked" is_link_to "$EWW_HOME/.config/eww/suffixes/40-vault.md" "$WORK/vault/_meta/eww/40-vault.md"
 check "vault suffix reaches the instructions" grep -q 'From the vault' "$EWW_HOME/.claude/CLAUDE.md"
 check "vault skill suffix reaches a third-party skill" grep -q 'Vault skill suffix' "$EWW_HOME/.claude/skills/their-skill/SKILL.md"
+mkdir -p "$WORK/vault/configs/stable/skills" "$WORK/vault/configs/in-progress/skills"
+printf 'Stable skill addition\n' >"$WORK/vault/configs/stable/skills/their-skill.md"
+printf 'Draft skill addition\n' >"$WORK/vault/configs/in-progress/skills/their-other.md"
+"$COPY/bin/eww-install" >/dev/null 2>&1
+check "stable skill addition wins over legacy" is_link_to "$EWW_HOME/.config/eww/suffixes/skills/their-skill.md" "$WORK/vault/configs/stable/skills/their-skill.md"
+check "stable skill addition reaches both agents" sh -c "grep -q 'Stable skill addition' '$EWW_HOME/.claude/skills/their-skill/SKILL.md' && cmp -s '$EWW_HOME/.claude/skills/their-skill/SKILL.md' '$EWW_HOME/.pi/agent/skills/their-skill/SKILL.md'"
+check "draft skill addition stays inactive" test ! -L "$EWW_HOME/.config/eww/suffixes/skills/their-other.md"
 # Private home files in the vault are linked, and win over a repo file at the same path.
 mkdir -p "$WORK/vault/_meta/eww/home/.config/demo"
 printf 'private git settings\n' >"$WORK/vault/_meta/eww/home/.privaterc"
@@ -131,10 +146,17 @@ printf 'private demo setting\n' >"$WORK/vault/_meta/eww/home/.config/demo/settin
 check "private home file from the vault is linked" is_link_to "$EWW_HOME/.privaterc" "$WORK/vault/_meta/eww/home/.privaterc"
 check "private file wins over the repo file" grep -q 'private demo setting' "$EWW_HOME/.config/demo/settings"
 check "repo files without a private twin stay linked" is_link_to "$EWW_HOME/.demorc" "$COPY/home/.demorc"
+mkdir -p "$WORK/vault/configs/stable/home/.config/demo" "$WORK/vault/configs/in-progress/home"
+printf 'stable setting\n' >"$WORK/vault/configs/stable/home/.config/demo/settings"
+printf 'draft\n' >"$WORK/vault/configs/in-progress/home/.draft-only"
+"$COPY/bin/eww-install" >/dev/null 2>&1
+check "stable home wins over legacy and repo" is_link_to "$EWW_HOME/.config/demo/settings" "$WORK/vault/configs/stable/home/.config/demo/settings"
+check "legacy-only home file remains linked" is_link_to "$EWW_HOME/.privaterc" "$WORK/vault/_meta/eww/home/.privaterc"
+check "draft home file is not linked" test ! -L "$EWW_HOME/.draft-only"
 links_before=$(find "$EWW_HOME/.local/state/eww/backup" | wc -l)
 "$COPY/bin/eww-install" >/dev/null 2>&1
 check "private override is stable across runs" test "$links_before" -eq "$(find "$EWW_HOME/.local/state/eww/backup" | wc -l)"
-rm -rf "$WORK/vault/_meta/eww/home"
+rm -rf "$WORK/vault/configs/stable/home" "$WORK/vault/_meta/eww/home"
 rm "$EWW_HOME/.privaterc" "$EWW_HOME/.config/demo/settings"
 "$COPY/bin/eww-install" >/dev/null 2>&1
 check "repo file returns when the private twin is removed" is_link_to "$EWW_HOME/.config/demo/settings" "$COPY/home/.config/demo/settings"
@@ -174,7 +196,8 @@ check "Hood copy is stable across runs" test "$files_before" -eq "$(find "$EWW_H
 mkdir -p "$WORK/second/_meta/eww/home" "$WORK/second/_meta/eww/skills"
 printf 'from the second vault\n' >"$WORK/second/_meta/eww/home/.secondrc"
 printf '## From the second vault\n' >"$WORK/second/_meta/eww/50-second.md"
-printf '## Clash, second copy\n' >"$WORK/second/_meta/eww/40-vault.md"
+mkdir -p "$WORK/second/configs/stable/instructions"
+printf '## Clash, second copy\n' >"$WORK/second/configs/stable/instructions/40-vault.md"
 printf '%s\n\n%s\n' "$WORK/vault" "$WORK/second" >"$EWW_HOME/.config/eww/vault"
 two_vaults=$("$COPY/bin/eww-install" 2>&1) || true
 check "a second vault's suffix is linked" is_link_to "$EWW_HOME/.config/eww/suffixes/50-second.md" "$WORK/second/_meta/eww/50-second.md"

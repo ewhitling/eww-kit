@@ -13,7 +13,7 @@ excerpt of your own text. No LLM is used, and no state is kept outside the
 vault.
 
 Only the folders of collections/ named in the vault note
-_meta/eww/daily/folders.md are read, one line of the form "- name" for each. A
+configs/stable/daily/folders.md are read, one line of the form "- name" for each. A
 folder that is not named there is ignored, so a new folder stays out until you add it.
 When the note is missing, these folders are read: article, book, definition,
 highlight, lesson, quote, video.
@@ -44,7 +44,7 @@ SECTION_HEADING = "## Resurfaced"
 # Every other folder is ignored: reference material and personal records must
 # be opted in, never opted out.
 DEFAULT_KINDS = frozenset({"article", "book", "definition", "highlight", "lesson", "quote", "video"})
-FOLDERS_NOTE = Path("_meta") / "eww" / "daily" / "folders.md"
+FOLDERS_NOTE = Path("configs") / "stable" / "daily" / "folders.md"
 KINDS_SHOWN_WHEN_MACHINE_WRITTEN = frozenset({"definition"})
 PASSAGES_PER_DAY = 3
 RECENT_DAYS = 60

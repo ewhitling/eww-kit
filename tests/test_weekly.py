@@ -288,8 +288,10 @@ def stand_in(tmp_path: Path, pick_reply: str, write_reply: str = "") -> str:
 
 def test_main_writes_once_per_week(tmp_path: Path, monkeypatch, capsys) -> None:
     vault = tmp_path / "vault"
-    (vault / "_meta/eww/weekly").mkdir(parents=True)
-    (vault / "_meta/eww/weekly/sources.md").write_text("- [Alpha](https://a.example/)\n")
+    (vault / "configs/in-progress/weekly").mkdir(parents=True)
+    (vault / "configs/in-progress/weekly/sources.md").write_text("Draft with no sources\n")
+    (vault / "configs/stable/weekly").mkdir(parents=True)
+    (vault / "configs/stable/weekly/sources.md").write_text("- [Alpha](https://a.example/)\n")
     pointer = tmp_path / "home/.config/eww/vault"
     pointer.parent.mkdir(parents=True)
     pointer.write_text(f"{vault}\n")

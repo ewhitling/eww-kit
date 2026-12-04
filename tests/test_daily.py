@@ -107,7 +107,8 @@ def test_allowed_kinds_uses_the_default_list_without_a_folders_note(tmp_path: Pa
 
 def test_allowed_kinds_reads_the_folders_note(tmp_path: Path) -> None:
     vault = make_vault(tmp_path)
-    write(vault / daily.FOLDERS_NOTE, "# Folders eww daily reads\n#llm-generated\n\nA line of prose is not a folder.\n\n- book\n- collections/recipes/\n* `quote`\n\n")
+    write(vault / "configs/in-progress/daily/folders.md", "- draft\n")
+    write(vault / "configs/stable/daily/folders.md", "# Folders eww daily reads\n#llm-generated\n\nA line of prose is not a folder.\n\n- book\n- collections/recipes/\n* `quote`\n\n")
     assert daily.allowed_kinds(vault) == {"book", "recipes", "quote"}
     write(vault / daily.FOLDERS_NOTE, "# nothing listed\n")
     assert daily.allowed_kinds(vault) == frozenset()
