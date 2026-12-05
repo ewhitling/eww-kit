@@ -8,7 +8,7 @@ Decisions behind this list are in `ADR.md`. Every settings file is listed in `CO
 - **Launcher.** `eww` prints the map of every `eww-<verb>` program it finds and runs them. Aliases are symlinks.
 - **Private files from the vault.** `~/.config/eww/vault` lists one vault per line. The first is the primary and supplies private home files from `configs/stable/home/`, ahead of legacy `_meta/eww/home/` and repo defaults. Every listed vault can supply instruction additions from `configs/stable/instructions/`, with `_meta/eww/` as a fallback. Skill additions come from `configs/stable/skills/`, with `_meta/eww/skills/` as a fallback.
 - **Shared settings.** zsh settings, the starship prompt, the nvim config, Ghostty settings, and a global git ignore file are in `home/`.
-- **Skills.** 17 own skills in `skills/` and 33 pinned third-party skills in `skills.lock`.
+- **Skills.** Own skills live in `skills/`. Alloy is a manually invoked conversational skill for exploring research ideas through analogy. Field use is unverified. Third-party skills are pinned in `skills.lock`.
 - **`eww install`.** Links `home/` files and programs, deploys own and pinned third-party skills to Claude and Pi, builds instructions from the base plus local suffix files, installs the leak-check hook where a denylist exists. Existing files are backed up, never deleted.
 - **`eww update`, `eww doctor`, `setup.sh`.** `eww doctor` also reports when the published repo has newer commits. Nothing pulls on a schedule.
 - **`eww h` (alias `eww w`).** Opens a herdr workspace for a repo, a vault project, or the vault: agent on the left, `eww context` on the right. Bare `eww h` opens the repo around the current folder, or shows a picker. `eww h stop` stops the herdr server.
