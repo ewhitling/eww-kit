@@ -33,7 +33,6 @@ mkdir -p "$COPY/home/.config/demo" "$COPY/skills/own-skill" "$COPY/instructions"
 printf 'demo setting\n' >"$COPY/home/.config/demo/settings"
 printf 'rc file\n' >"$COPY/home/.demorc"
 mkdir -p "$COPY/home/.config/eww"
-printf '# test shell settings\n' >"$COPY/home/.config/eww/eww.zsh"
 printf '# Own skill\n' >"$COPY/skills/own-skill/SKILL.md"
 printf '# Base instructions\n' >"$COPY/instructions/base.md"
 ln -s eww-doctor "$COPY/bin/eww-alias"
@@ -263,6 +262,16 @@ check "unknown verb names the verb" sh -c "'$COPY/bin/eww' nonsense 2>&1 | grep 
 # --- shell settings --------------------------------------------------------
 # The real settings file must load even when an alias named "vault" exists.
 if command -v zsh >/dev/null 2>&1; then
+  mkdir -p "$EWW_HOME/Developer"
+  check "repos works after repeated installs" env HOME="$EWW_HOME" zsh -f -c '
+    source "$HOME/.zshrc"
+    eval repos && [[ $PWD -ef $HOME/Developer ]]
+  '
+  check "an existing repos alias is preserved" env HOME="$EWW_HOME" zsh -f -c '
+    alias repos="cd /tmp"
+    source "$HOME/.zshrc"
+    [[ $aliases[repos] == "cd /tmp" ]]
+  '
   ZSH_HOME=$WORK/zsh-home
   mkdir -p "$ZSH_HOME/.config/eww" "$ZSH_HOME/my notes"
   printf '%s\n' "$ZSH_HOME/my notes" >"$ZSH_HOME/.config/eww/vault"

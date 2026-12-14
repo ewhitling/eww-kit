@@ -6,6 +6,9 @@
 typeset -U path
 path=("$HOME/.local/bin" $path)
 
+# Keep any repos alias defined earlier in ~/.zshrc.
+(( $+aliases[repos] )) || alias repos='cd "$HOME/Developer"'
+
 # Starship prompt. Skipped quietly when starship is not installed.
 if (( $+commands[starship] )); then
     eval "$(starship init zsh)"
