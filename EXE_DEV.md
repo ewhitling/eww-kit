@@ -52,11 +52,9 @@ Set up this VM for development as the normal login user. Use sudo only for syste
 7. In a fresh zsh login shell, run uv --version, pi --version, rex version, rex skill status, and eww doctor. Confirm Pi's Rex skill is current and the Pi path guard is installed. Pi has no Rex hook.
 8. Report the SSH address as ssh://<vm-name>.exe.xyz using the VM name from hostname. Report the checkout path, tool versions, failed checks, warnings, and any manual steps left. Missing optional tools or a private vault are not requests to install or configure them.
 
-The default exe.dev ~/.claude/CLAUDE.md symlink pointing to
-~/.config/shelley/AGENTS.md may be backed up and replaced by
-eww install. Preserve its original target and report the backup
-location. Stop on any other unexpected file conflict.
-
+Allow eww to back up and replace the default exe.dev
+~/.claude/CLAUDE.md symlink. Preserve its original target
+and report the backup location.
 Before finishing, perform a read-only security audit.
 
 Report:
